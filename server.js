@@ -6,6 +6,11 @@ import dressRoutes from './routes/dressRoute.js';
 import jewelleryRoutes from './routes/jewelleryRoute.js';
 import uploadRoute from './routes/uploadRoute.js';
 import path from 'path';
+import { fileURLToPath } from 'url';
+
+// ES module __dirname workaround
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 dotenv.config();
 connectDB();
@@ -17,7 +22,7 @@ app.use(cors());
 app.use(express.json());
 
 // Serve uploads folder as static
-app.use('/uploads', express.static(path.join(process.cwd(), 'uploads')));
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 app.use('/api/dresses', dressRoutes);
 app.use('/api/jewellery', jewelleryRoutes);
